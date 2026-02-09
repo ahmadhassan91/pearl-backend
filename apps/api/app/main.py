@@ -20,6 +20,7 @@ from .routers import auth, participants, predictions, dashboards, models
 async def lifespan(app: FastAPI):
     """Application lifespan handler."""
     print("Starting CITE Drop-Off Prediction API...")
+    print(f"DEBUG: Allowed CORS Origins: {settings.CORS_ORIGINS}")
     # Initialize database tables
     init_db()
     yield
@@ -44,7 +45,9 @@ This API provides risk predictions for participant dropout in clinical trials.
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.CORS_ORIGINS,  # Use configured origins
+    CORSMiddleware,
+    allow_origins=settings.CORS_ORIGINS,
+    allow_origin_regex=r"https://.*\.netlify\.app",  # Allow all Netlify deployments
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
