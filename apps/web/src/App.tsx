@@ -1,0 +1,29 @@
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { useAuth } from './hooks/useAuth';
+import Layout from './components/Layout';
+import LoginPage from './pages/LoginPage';
+import RiskListPage from './pages/RiskListPage';
+import SiteDashboardPage from './pages/SiteDashboardPage';
+import EquityPage from './pages/EquityPage';
+
+function App() {
+    const { isAuthenticated } = useAuth();
+
+    if (!isAuthenticated) {
+        return <LoginPage />;
+    }
+
+    return (
+        <Layout>
+            <Routes>
+                <Route path="/" element={<Navigate to="/risk-list" replace />} />
+                <Route path="/risk-list" element={<RiskListPage />} />
+                <Route path="/dashboard" element={<SiteDashboardPage />} />
+                <Route path="/equity" element={<EquityPage />} />
+                <Route path="*" element={<Navigate to="/risk-list" replace />} />
+            </Routes>
+        </Layout>
+    );
+}
+
+export default App;

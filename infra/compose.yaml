@@ -1,0 +1,131 @@
+version: "3.8"
+
+services:
+  # ==========================================================================
+  # Database
+  # ==========================================================================
+  db:
+    image: postgres:16-alpine
+    container_name: cite-db
+    environment:
+      POSTGRES_USER: cite
+      POSTGRES_PASSWORD: cite_secret_2024
+      POSTGRES_DB: cite_dropoff
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cite -d cite_dropoff"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cite-network
+
+  # ==========================================================================
+  # Redis (Optional cache)
+  # ==========================================================================
+  redis:
+    image: redis:7-alpine
+    container_name: cite-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cite-network
+
+  # ==========================================================================
+  # Backend API
+  # ==========================================================================
+  api:
+    build:
+      context: ..
+      dockerfile: infra/docker/Dockerfile.api
+    container_name: cite-api
+    environment:
+      - DATABASE_URL=postgresql://cite:cite_secret_2024@db:5432/cite_dropoff
+      - REDIS_URL=redis://redis:6379/0
+      - JWT_SECRET=cite_jwt_secret_key_change_in_production
+      - JWT_ALGORITHM=HS256
+      - JWT_EXPIRE_MINUTES=60
+      - ENVIRONMENT=development
+      - DEBUG=true
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../apps/api:/app/apps/api
+      - ../packages:/app/packages
+      - ../data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - cite-network
+
+  # ==========================================================================
+  # Frontend
+  # ==========================================================================
+  web:
+    build:
+      context: ..
+      dockerfile: infra/docker/Dockerfile.web
+    container_name: cite-web
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../apps/web:/app
+      - /app/node_modules
+    depends_on:
+      - api
+    networks:
+      - cite-network
+
+  # ==========================================================================
+  # MLflow (Optional - for model tracking)
+  # ==========================================================================
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.9.2
+    container_name: cite-mlflow
+    command: >
+      mlflow server
+      --backend-store-uri postgresql://cite:cite_secret_2024@db:5432/cite_dropoff
+      --default-artifact-root /mlflow/artifacts
+      --host 0.0.0.0
+      --port 5000
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_artifacts:/mlflow/artifacts
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - cite-network
+    profiles:
+      - mlflow
+
+volumes:
+  postgres_data:
+  redis_data:
+  mlflow_artifacts:
+
+networks:
+  cite-network:
+    driver: bridge

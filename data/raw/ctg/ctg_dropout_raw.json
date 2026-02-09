@@ -1,0 +1,927 @@
+{
+  "fetched_at": "2026-01-14T14:06:45.880000",
+  "condition": "dropout",
+  "count": 42,
+  "studies": [
+    {
+      "nct_id": "NCT03220373",
+      "brief_title": "Predicting Dropout and Outcome From Neuropsychological Functions in SUD Patients",
+      "study_type": "OBSERVATIONAL",
+      "phase": null,
+      "enrollment_count": 200,
+      "start_date": "2017-03-07",
+      "completion_date": "2029-12-31",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "location_cities": [
+        "Oslo"
+      ],
+      "location_countries": [
+        "Norway"
+      ],
+      "conditions": [
+        "Substance Use Disorder (SUD)"
+      ],
+      "lead_sponsor": "Oslo University Hospital"
+    },
+    {
+      "nct_id": "NCT01487434",
+      "brief_title": "A Randomized Study to Abate Truancy and Violence in Grades 3-9 in Chicago Public Schools",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 5300,
+      "start_date": "2011-09",
+      "completion_date": "2020-08",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Chicago"
+      ],
+      "location_countries": [
+        "United States"
+      ],
+      "conditions": [
+        "Attendance and Truancy",
+        "Student Engagement",
+        "Dropout"
+      ],
+      "lead_sponsor": "Northwestern University"
+    },
+    {
+      "nct_id": "NCT00051727",
+      "brief_title": "Prevention of School Dropout for Mexican American Adolescents",
+      "study_type": "INTERVENTIONAL",
+      "phase": "PHASE2",
+      "enrollment_count": 480,
+      "start_date": "2002-10",
+      "completion_date": null,
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Tempe"
+      ],
+      "location_countries": [
+        "United States"
+      ],
+      "conditions": [
+        "Depression",
+        "Conduct Disorder"
+      ],
+      "lead_sponsor": "Arizona State University"
+    },
+    {
+      "nct_id": "NCT01323231",
+      "brief_title": "XY-Zone Program Evaluation: A School-Based Dropout Prevention Program for At-Risk Youth",
+      "study_type": "INTERVENTIONAL",
+      "phase": "PHASE1",
+      "enrollment_count": 91,
+      "start_date": "2011-08",
+      "completion_date": "2012-05",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Austin"
+      ],
+      "location_countries": [
+        "United States"
+      ],
+      "conditions": [
+        "Adolescent Problem Behavior at School",
+        "Risk Behavior",
+        "Truancy; Socialized"
+      ],
+      "lead_sponsor": "University of Texas at Austin"
+    },
+    {
+      "nct_id": "NCT07058207",
+      "brief_title": "Weight Management in Obese Cancer Patients During Curative Active Treatment",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 50,
+      "start_date": "2025-07-22",
+      "completion_date": "2027-03",
+      "overall_status": "RECRUITING",
+      "location_cities": [
+        "L'Hospitalet de Llobregat"
+      ],
+      "location_countries": [
+        "Spain"
+      ],
+      "conditions": [
+        "Obesity",
+        "Solid Neoplasm",
+        "Stage II-IV",
+        "Curative Treatment"
+      ],
+      "lead_sponsor": "Institut d'Investigaci\u00f3 Biom\u00e8dica de Bellvitge"
+    },
+    {
+      "nct_id": "NCT05014217",
+      "brief_title": "Comparing Mentalization-based Treatment And A Dialectical Behavior Therapy-inspired Treatment On The Utilization Of Services And The Dropout Rate In A Clinical Adult Population With A Cluster B Personality Disorder",
+      "study_type": "OBSERVATIONAL",
+      "phase": null,
+      "enrollment_count": 403,
+      "start_date": "2015-01-01",
+      "completion_date": "2021-08-04",
+      "overall_status": "COMPLETED",
+      "location_cities": [],
+      "location_countries": [],
+      "conditions": [
+        "Cluster B Personality Disorder (Diagnosis)",
+        "Borderline Personality Disorder"
+      ],
+      "lead_sponsor": "Ciusss de L'Est de l'\u00cele de Montr\u00e9al"
+    },
+    {
+      "nct_id": "NCT04218227",
+      "brief_title": "Dropout Factors in Chronic Pain Management",
+      "study_type": "OBSERVATIONAL",
+      "phase": null,
+      "enrollment_count": 228,
+      "start_date": "2019-03-01",
+      "completion_date": "2020-02-06",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Li\u00e8ge"
+      ],
+      "location_countries": [
+        "Belgium"
+      ],
+      "conditions": [
+        "Chronic Pain"
+      ],
+      "lead_sponsor": "University of Liege"
+    },
+    {
+      "nct_id": "NCT05289583",
+      "brief_title": "Impact of Therapeutic Alliance on Dropout in a Naturalistic Sample of Patients With Borderline Pathology Receiving Residential DBT",
+      "study_type": "OBSERVATIONAL",
+      "phase": null,
+      "enrollment_count": 44,
+      "start_date": "2019-01-01",
+      "completion_date": "2022-02-28",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Bielefeld"
+      ],
+      "location_countries": [
+        "Germany"
+      ],
+      "conditions": [
+        "Borderline Personality Disorder",
+        "Psychotherapy",
+        "Dropout"
+      ],
+      "lead_sponsor": "Evangelisches Krankenhaus Bielefeld gGmbH"
+    },
+    {
+      "nct_id": "NCT01029964",
+      "brief_title": "A Three-year Behavioral Treatment of Obese Children",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 1000,
+      "start_date": "1997-01",
+      "completion_date": "2007-12",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Stockholm"
+      ],
+      "location_countries": [
+        "Sweden"
+      ],
+      "conditions": [
+        "Childhood Obesity"
+      ],
+      "lead_sponsor": "Karolinska University Hospital"
+    },
+    {
+      "nct_id": "NCT06397989",
+      "brief_title": "Peanut-based School Meals in Rural Ghana to Improve Attendance and Retention",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 5500,
+      "start_date": "2024-05-07",
+      "completion_date": "2026-11",
+      "overall_status": "RECRUITING",
+      "location_cities": [
+        "Afayili",
+        "Bofoyili",
+        "Bofoyili",
+        "Jimile",
+        "Jimile"
+      ],
+      "location_countries": [
+        "Ghana"
+      ],
+      "conditions": [
+        "School Attendance",
+        "School Dropouts",
+        "School Enrollment",
+        "School Feeding Programs",
+        "Child Nutrition"
+      ],
+      "lead_sponsor": "Washington University School of Medicine"
+    },
+    {
+      "nct_id": "NCT06957067",
+      "brief_title": "Reducing Dropout and Improving Outcomes From PTSD Therapy: When to Switch Therapies or Stay the Course",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 280,
+      "start_date": "2025-03-17",
+      "completion_date": "2028-08-31",
+      "overall_status": "RECRUITING",
+      "location_cities": [
+        "Phoenix",
+        "New Orleans",
+        "Charleston",
+        "Houston"
+      ],
+      "location_countries": [
+        "United States"
+      ],
+      "conditions": [
+        "Post Traumatic Stress Disorder"
+      ],
+      "lead_sponsor": "United States Department of Defense"
+    },
+    {
+      "nct_id": "NCT03051789",
+      "brief_title": "Cups or Cash for Girls Trial to Reduce Sexual and Reproductive Harm and School Dropout",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 4138,
+      "start_date": "2017-02-28",
+      "completion_date": "2021-06-30",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Siaya"
+      ],
+      "location_countries": [
+        "Kenya"
+      ],
+      "conditions": [
+        "Reproductive Health",
+        "Herpesvirus Infection",
+        "HIV Infections",
+        "Woman Abuse",
+        "Quality of Life",
+        "Adolescent Behavior"
+      ],
+      "lead_sponsor": "Liverpool School of Tropical Medicine"
+    },
+    {
+      "nct_id": "NCT01132976",
+      "brief_title": "The Personal Concerns Inventory Study (PCI)",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 76,
+      "start_date": "2009-12",
+      "completion_date": "2012-07",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Nottingham"
+      ],
+      "location_countries": [
+        "United Kingdom"
+      ],
+      "conditions": [
+        "Personality Disorders"
+      ],
+      "lead_sponsor": "Nottinghamshire Healthcare NHS Trust"
+    },
+    {
+      "nct_id": "NCT05374395",
+      "brief_title": "Enhancing Substance Use Treatment Services to Decrease Dropout and Improve Outpatient Treatment Utilization in Emerging Adults",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 11,
+      "start_date": "2023-07-01",
+      "completion_date": "2027-02-28",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "location_cities": [
+        "Farmington"
+      ],
+      "location_countries": [
+        "United States"
+      ],
+      "conditions": [
+        "Substance Use Disorders"
+      ],
+      "lead_sponsor": "UConn Health"
+    },
+    {
+      "nct_id": "NCT01891045",
+      "brief_title": "Impact of Online Patient Feedback (OQ) to Therapist",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 160,
+      "start_date": "2011-07-01",
+      "completion_date": "2023-01-03",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Oslo",
+        "Oslo"
+      ],
+      "location_countries": [
+        "Norway"
+      ],
+      "conditions": [
+        "Drug Addiction",
+        "Drug Abuse"
+      ],
+      "lead_sponsor": "Oslo University Hospital"
+    },
+    {
+      "nct_id": "NCT01001286",
+      "brief_title": "Questscope Non-Formal Education Impact Study",
+      "study_type": "INTERVENTIONAL",
+      "phase": "PHASE2",
+      "enrollment_count": 200,
+      "start_date": "2009-10",
+      "completion_date": "2011-04",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Amman",
+        "Amman",
+        "Amman",
+        "Amman",
+        "Amman"
+      ],
+      "location_countries": [
+        "Jordan"
+      ],
+      "conditions": [
+        "Education",
+        "Empowerment",
+        "Self-efficacy"
+      ],
+      "lead_sponsor": "University of Oxford"
+    },
+    {
+      "nct_id": "NCT06042595",
+      "brief_title": "Predicting Premature Treatment Termination in Inpatient Psychotherapy: A Machine Learning Approach",
+      "study_type": "OBSERVATIONAL",
+      "phase": null,
+      "enrollment_count": 2023,
+      "start_date": "2015-01",
+      "completion_date": "2022-01",
+      "overall_status": "COMPLETED",
+      "location_cities": [],
+      "location_countries": [],
+      "conditions": [
+        "Premature Treatment Termination",
+        "Dropout Prediction",
+        "Inpatient Psychotherapy",
+        "Machine Learning"
+      ],
+      "lead_sponsor": "University Hospital Heidelberg"
+    },
+    {
+      "nct_id": "NCT06088576",
+      "brief_title": "Using a Digital Application for Adolescents in Dropout of Care in Mental Health : Facilitate the Return in Classic Care With Telepsychiatry, Tchats, Forums and a Home Medical Team.",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 50,
+      "start_date": "2022-06-30",
+      "completion_date": "2025-06-30",
+      "overall_status": "RECRUITING",
+      "location_cities": [
+        "Neuilly-sur-Marne"
+      ],
+      "location_countries": [
+        "France"
+      ],
+      "conditions": [
+        "Mental Health"
+      ],
+      "lead_sponsor": "Dominique JANUEL"
+    },
+    {
+      "nct_id": "NCT05626374",
+      "brief_title": "Comparing the Effect of Adding a Remote Self-reporting Tool for Distress and Fit-for-purpose Mental Health & Addictions Service to Usual Case Management on Dropout Rates in a Vocational Training Program",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 400,
+      "start_date": "2023-01-15",
+      "completion_date": "2027-01-15",
+      "overall_status": "ENROLLING_BY_INVITATION",
+      "location_cities": [
+        "Barrie"
+      ],
+      "location_countries": [
+        "Canada"
+      ],
+      "conditions": [
+        "Mental Health Issue",
+        "Substance Use Disorders",
+        "Distress, Emotional"
+      ],
+      "lead_sponsor": "Royal Victoria Hospital, Canada"
+    },
+    {
+      "nct_id": "NCT02302781",
+      "brief_title": "Why Subfertile Couples Drop Out",
+      "study_type": "OBSERVATIONAL",
+      "phase": null,
+      "enrollment_count": 500,
+      "start_date": "2015-04",
+      "completion_date": "2023-08-01",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Tilburg",
+        "Veldhoven",
+        "Den Helder",
+        "Zwolle",
+        "Rotterdam"
+      ],
+      "location_countries": [
+        "Netherlands"
+      ],
+      "conditions": [
+        "Subfertility"
+      ],
+      "lead_sponsor": "Isala"
+    },
+    {
+      "nct_id": "NCT02709967",
+      "brief_title": "Research Initiative to Support the Empowerment of Girls",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 4922,
+      "start_date": "2016-03-04",
+      "completion_date": "2020-12",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Lusaka"
+      ],
+      "location_countries": [
+        "Zambia"
+      ],
+      "conditions": [
+        "Pregnancy in Adolescence"
+      ],
+      "lead_sponsor": "University of Bergen"
+    },
+    {
+      "nct_id": "NCT07303608",
+      "brief_title": "Improving Outcomes in Social Services Through Routine Outcome Monitoring and Systematic Client Feedback",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 400,
+      "start_date": "2025-12-05",
+      "completion_date": "2028-12-15",
+      "overall_status": "RECRUITING",
+      "location_cities": [
+        "Link\u00f6ping"
+      ],
+      "location_countries": [
+        "Sweden"
+      ],
+      "conditions": [
+        "Substance Use Disorders",
+        "Criminal Behavior",
+        "Domestic Violence",
+        "Social Care",
+        "Family Communication",
+        "Family Conflict",
+        "Child Behavior Problem",
+        "Housing",
+        "Everyday Activities"
+      ],
+      "lead_sponsor": "Karolinska Institutet"
+    },
+    {
+      "nct_id": "NCT01796223",
+      "brief_title": "Effects of Systematic Patient Feedback on Therapy Outcome",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 170,
+      "start_date": "2012-12",
+      "completion_date": "2017-06-01",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Trondheim"
+      ],
+      "location_countries": [
+        "Norway"
+      ],
+      "conditions": [
+        "Mental Disorders"
+      ],
+      "lead_sponsor": "Norwegian University of Science and Technology"
+    },
+    {
+      "nct_id": "NCT06344585",
+      "brief_title": "Drop-out of Infertile Couples: a Large Single Center Experience Over 10 Years",
+      "study_type": "OBSERVATIONAL",
+      "phase": null,
+      "enrollment_count": 24773,
+      "start_date": "2012-01-01",
+      "completion_date": "2023-07-31",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Rozzano"
+      ],
+      "location_countries": [
+        "Italy"
+      ],
+      "conditions": [
+        "Infertility"
+      ],
+      "lead_sponsor": "Istituto Clinico Humanitas"
+    },
+    {
+      "nct_id": "NCT05986552",
+      "brief_title": "The Influence of Treatment Format on Schema Therapy for Borderline Personality Disorder",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 132,
+      "start_date": "2023-11-10",
+      "completion_date": "2027-12-30",
+      "overall_status": "ENROLLING_BY_INVITATION",
+      "location_cities": [
+        "Amsterdam",
+        "Amsterdam"
+      ],
+      "location_countries": [
+        "Netherlands"
+      ],
+      "conditions": [
+        "Borderline Personality Disorder"
+      ],
+      "lead_sponsor": "University of Amsterdam"
+    },
+    {
+      "nct_id": "NCT04530240",
+      "brief_title": "Equity and Efficacy of Allocation Priority for Liver Transplantation Patients With MELD\u226530 in Italy",
+      "study_type": "OBSERVATIONAL",
+      "phase": null,
+      "enrollment_count": 4238,
+      "start_date": "2010-08-01",
+      "completion_date": "2019-12-31",
+      "overall_status": "COMPLETED",
+      "location_cities": [],
+      "location_countries": [],
+      "conditions": [
+        "Liver Transplant Disorder",
+        "HCC"
+      ],
+      "lead_sponsor": "University of Bologna"
+    },
+    {
+      "nct_id": "NCT01354236",
+      "brief_title": "Mental Health Related to School Dropout in Luxembourg",
+      "study_type": "OBSERVATIONAL",
+      "phase": null,
+      "enrollment_count": 200,
+      "start_date": "2011-01",
+      "completion_date": null,
+      "overall_status": "UNKNOWN",
+      "location_cities": [
+        "Luxembourg"
+      ],
+      "location_countries": [
+        "Luxembourg"
+      ],
+      "conditions": [
+        "Anxiety Disorders",
+        "Mood Disorders",
+        "Eating Disorders",
+        "Substance-related Disorders",
+        "Impulse Control Disorders",
+        "Psychotic Disorders",
+        "Antisocial Personality Disorder"
+      ],
+      "lead_sponsor": "Public Research Centre Health, Luxembourg"
+    },
+    {
+      "nct_id": "NCT06575764",
+      "brief_title": "The Heart Priority Programme for Cardiac Patients at Risk of Dropout From Cardiac Rehabilitation",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 260,
+      "start_date": "2023-01-08",
+      "completion_date": "2025-01-31",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "location_cities": [
+        "Aarhus",
+        "Ringk\u00f8bing",
+        "Viborg"
+      ],
+      "location_countries": [
+        "Denmark"
+      ],
+      "conditions": [
+        "Acute Coronary Syndrome"
+      ],
+      "lead_sponsor": "Defactum, Central Denmark Region"
+    },
+    {
+      "nct_id": "NCT01893229",
+      "brief_title": "Comparative Efficacy and Acceptability of Antimanic Drugs in Acute Mania",
+      "study_type": "INTERVENTIONAL",
+      "phase": "PHASE4",
+      "enrollment_count": 120,
+      "start_date": "2013-09",
+      "completion_date": "2015-12",
+      "overall_status": "UNKNOWN",
+      "location_cities": [
+        "Guangzhou",
+        "Guangzhou"
+      ],
+      "location_countries": [
+        "China"
+      ],
+      "conditions": [
+        "Bipolar Disorder"
+      ],
+      "lead_sponsor": "Guiyun Xu"
+    },
+    {
+      "nct_id": "NCT01929382",
+      "brief_title": "Determining the Effect of Actimmune (Interferon Gamma 1b)Dose Titration on Flu-Like Symptoms in Healthy Volunteers",
+      "study_type": "INTERVENTIONAL",
+      "phase": "PHASE1",
+      "enrollment_count": 40,
+      "start_date": "2013-07",
+      "completion_date": "2013-12",
+      "overall_status": "UNKNOWN",
+      "location_cities": [
+        "Saint Paul"
+      ],
+      "location_countries": [
+        "United States"
+      ],
+      "conditions": [
+        "Adverse Effects in the Therapeutic Use of Interferon"
+      ],
+      "lead_sponsor": "Vidara Therapeutics Research Ltd"
+    },
+    {
+      "nct_id": "NCT06604663",
+      "brief_title": "Data Science and Qualitative Research for Decision Support in the HIV Care Cascade",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 80000,
+      "start_date": "2024-05-20",
+      "completion_date": "2026-10-31",
+      "overall_status": "ENROLLING_BY_INVITATION",
+      "location_cities": [
+        "Eldoret"
+      ],
+      "location_countries": [
+        "Kenya"
+      ],
+      "conditions": [
+        "Human Immunodeficiency Virus",
+        "Treatment Adherence",
+        "Treatment Compliance",
+        "Patient No Show",
+        "Patient Engagement",
+        "Patient Dropouts",
+        "HIV Viremia"
+      ],
+      "lead_sponsor": "Brown University"
+    },
+    {
+      "nct_id": "NCT05475431",
+      "brief_title": "Real-world Treatment of H. Pylori Eradication in Patients with Comorbidity",
+      "study_type": "OBSERVATIONAL",
+      "phase": null,
+      "enrollment_count": 1053,
+      "start_date": "2020-05-06",
+      "completion_date": "2023-12-31",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Tainan",
+        "Tainan"
+      ],
+      "location_countries": [
+        "Taiwan"
+      ],
+      "conditions": [
+        "Helicobacter Pylori Infection",
+        "Comorbidities and Coexisting Conditions",
+        "Real-world Outcome",
+        "Medication Adherence",
+        "Patient Compliance",
+        "Patient Dropouts"
+      ],
+      "lead_sponsor": "National Cheng-Kung University Hospital"
+    },
+    {
+      "nct_id": "NCT04460339",
+      "brief_title": "Thermoregulation During a 25-km Open Water Race",
+      "study_type": "OBSERVATIONAL",
+      "phase": null,
+      "enrollment_count": 24,
+      "start_date": "2019-03-01",
+      "completion_date": "2020-06-03",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Caen"
+      ],
+      "location_countries": [
+        "France"
+      ],
+      "conditions": [
+        "Hypothermia Due to Cold Environment"
+      ],
+      "lead_sponsor": "University Hospital, Caen"
+    },
+    {
+      "nct_id": "NCT02889640",
+      "brief_title": "Increasing the Reach of Promising Dropout Prevention Programs: Examining the Trade-offs Between Scale and Effectiveness",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 6600,
+      "start_date": "2016-09",
+      "completion_date": "2021-01",
+      "overall_status": "UNKNOWN",
+      "location_cities": [],
+      "location_countries": [],
+      "conditions": [
+        "Educational Achievement"
+      ],
+      "lead_sponsor": "University of Chicago"
+    },
+    {
+      "nct_id": "NCT03485391",
+      "brief_title": "Peer Social Support During In Vivo Exposure for PTSD",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 109,
+      "start_date": "2018-05-01",
+      "completion_date": "2023-05-31",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Charleston"
+      ],
+      "location_countries": [
+        "United States"
+      ],
+      "conditions": [
+        "Stress Disorders, Post-Traumatic",
+        "Anxiety Disorders",
+        "Mental Disorder",
+        "Traumatic Disorder"
+      ],
+      "lead_sponsor": "Medical University of South Carolina"
+    },
+    {
+      "nct_id": "NCT04364282",
+      "brief_title": "Stay In Treatment for Pediatric Weight Management",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 1216,
+      "start_date": "2020-07-06",
+      "completion_date": "2025-03-26",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Kansas City",
+        "Winston-Salem"
+      ],
+      "location_countries": [
+        "United States"
+      ],
+      "conditions": [
+        "Pediatric Obesity",
+        "Attrition",
+        "Family Research",
+        "Weight Loss"
+      ],
+      "lead_sponsor": "Wake Forest University Health Sciences"
+    },
+    {
+      "nct_id": "NCT03595345",
+      "brief_title": "A Worldwide Score for Hepatocellular Cancer and Liver Transplantation",
+      "study_type": "OBSERVATIONAL",
+      "phase": null,
+      "enrollment_count": 3100,
+      "start_date": "2016-12-15",
+      "completion_date": "2018-10-15",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Brussels"
+      ],
+      "location_countries": [
+        "Belgium"
+      ],
+      "conditions": [
+        "Liver Cancer",
+        "Dropout, Patient",
+        "Recurrence"
+      ],
+      "lead_sponsor": "European Hepatocellular Cancer Liver Transplant Group"
+    },
+    {
+      "nct_id": "NCT03239249",
+      "brief_title": "The Cluster-randomized Evaluation of the IKO-model",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 7678,
+      "start_date": "2016-03-01",
+      "completion_date": "2021-12-01",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Arendal",
+        "Arendal",
+        "Grimstad",
+        "Hornnes",
+        "Lillesand"
+      ],
+      "location_countries": [
+        "Norway"
+      ],
+      "conditions": [
+        "School Drop Out Prevention"
+      ],
+      "lead_sponsor": "Oslo Metropolitan University"
+    },
+    {
+      "nct_id": "NCT06967298",
+      "brief_title": "Total30 For Contact Lens Dropouts",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 60,
+      "start_date": "2024-04-23",
+      "completion_date": "2024-11-28",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Memphis"
+      ],
+      "location_countries": [
+        "United States"
+      ],
+      "conditions": [
+        "Dry Eye",
+        "Contact Lens Complication",
+        "Contact Lenses"
+      ],
+      "lead_sponsor": "Southern College of Optometry"
+    },
+    {
+      "nct_id": "NCT03018639",
+      "brief_title": "Impact of Therapist Change on Dropout in a Naturalistic Sample of Inpatients With Borderline Pathology Receiving DBT",
+      "study_type": "OBSERVATIONAL",
+      "phase": null,
+      "enrollment_count": 89,
+      "start_date": "2012-12",
+      "completion_date": "2016-08",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Bielefeld"
+      ],
+      "location_countries": [
+        "Germany"
+      ],
+      "conditions": [
+        "Borderline Personality Disorder",
+        "PostTraumatic Stress Disorder",
+        "Psychotherapy",
+        "Dropout"
+      ],
+      "lead_sponsor": "Evangelisches Krankenhaus Bielefeld gGmbH"
+    },
+    {
+      "nct_id": "NCT00602056",
+      "brief_title": "Low Cost Interventions to Improve Adherence to Childhood Immunization Schedule",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 1506,
+      "start_date": "2005-11",
+      "completion_date": "2006-08",
+      "overall_status": "COMPLETED",
+      "location_cities": [
+        "Karachi"
+      ],
+      "location_countries": [
+        "Pakistan"
+      ],
+      "conditions": [
+        "Childhood Immunization Completion",
+        "Childhood Immunization Dropout",
+        "Immunization Card",
+        "Center Based Education"
+      ],
+      "lead_sponsor": "University of Alabama at Birmingham"
+    },
+    {
+      "nct_id": "NCT00839644",
+      "brief_title": "Airway Secretion Clearance in Cystic Fibrosis",
+      "study_type": "INTERVENTIONAL",
+      "phase": "NA",
+      "enrollment_count": 166,
+      "start_date": "1999-12",
+      "completion_date": "2003-06",
+      "overall_status": "TERMINATED",
+      "location_cities": [
+        "Denver"
+      ],
+      "location_countries": [
+        "United States"
+      ],
+      "conditions": [
+        "Cystic Fibrosis"
+      ],
+      "lead_sponsor": "University of Colorado, Denver"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+/* Global styles with light/dark mode support */
+
+:root {
+  /* Light mode colors */
+  --color-bg: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-border: #dee2e6;
+  --color-text: #212529;
+  --color-text-muted: #6c757d;
+  --color-primary: #6366f1;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+}
+
+[data-mantine-color-scheme="dark"] {
+  --color-bg: #0f0f12;
+  --color-surface: #18181c;
+  --color-border: #2a2a30;
+  --color-text: #e4e4e7;
+  --color-text-muted: #71717a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100%;
+}
+
+/* Risk badge colors - works for both modes */
+.risk-high {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+  color: white !important;
+}
+
+.risk-medium {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  color: white !important;
+}
+
+.risk-low {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
+  color: white !important;
+}
+
+/* Card styles - adapts to color scheme */
+.glass-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+[data-mantine-color-scheme="dark"] .glass-card {
+  background: rgba(24, 24, 28, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Smooth transitions */
+.transition-all {
+  transition: all 0.2s ease;
+}
+
+/* Warning banner styles - adapts to theme */
+.disclaimer-banner {
+  background: rgba(245, 158, 11, 0.1);
+  border-left: 4px solid #f59e0b;
+  padding: 12px 16px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 4px;
+}
+
+[data-mantine-color-scheme="light"] .disclaimer-banner {
+  background: rgba(245, 158, 11, 0.15);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Chart tooltip styling for both modes */
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+
+[data-mantine-color-scheme="light"] .recharts-cartesian-grid line {
+  stroke: #e5e7eb;
+}
+
+[data-mantine-color-scheme="dark"] .recharts-cartesian-grid line {
+  stroke: #2a2a30;
+}

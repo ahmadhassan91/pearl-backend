@@ -1,0 +1,41 @@
+{
+  "auc": 0.724,
+  "precision": 0.486,
+  "recall": 0.012,
+  "n_train": 88421,
+  "n_test": 22106,
+  "feature_importance": [
+    {
+      "feature": "lead_time_days",
+      "importance": 0.7772400427266674
+    },
+    {
+      "feature": "Age",
+      "importance": 0.15957169841888222
+    },
+    {
+      "feature": "SMS_received",
+      "importance": 0.029957609452092533
+    },
+    {
+      "feature": "Scholarship",
+      "importance": 0.009861447202146115
+    },
+    {
+      "feature": "Alcoholism",
+      "importance": 0.008173261355071017
+    },
+    {
+      "feature": "Gender_enc",
+      "importance": 0.008105082618857751
+    },
+    {
+      "feature": "Hipertension",
+      "importance": 0.003798915303228549
+    },
+    {
+      "feature": "Diabetes",
+      "importance": 0.0032919429230544098
+    }
+  ]
+}
