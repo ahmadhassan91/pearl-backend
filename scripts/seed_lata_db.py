@@ -13,10 +13,11 @@ from app.models.database import Participant, Site, Visit, ContactEvent, Predicti
 
 def seed_db():
     # Use settings from config to ensure consistency with API
-    SQLALCHEMY_DATABASE_URL = settings.DATABASE_URL
-    print(f"Seeding database at: {SQLALCHEMY_DATABASE_URL}")
+    # Force replacement of postgres:// to postgresql:// for SQLAlchemy 1.4+
+    db_url = str(settings.DATABASE_URL).replace("postgres://", "postgresql://")
+    print(f"Seeding database at: {db_url}")
     
-    engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False} if "sqlite" in SQLALCHEMY_DATABASE_URL else {})
+    engine = create_engine(db_url, connect_args={"check_same_thread": False} if "sqlite" in db_url else {})
     SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
     
     # Rebuild Schema
