@@ -45,7 +45,7 @@ This API provides risk predictions for participant dropout in clinical trials.
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    CORSMiddleware,
+
     allow_origins=settings.CORS_ORIGINS,
     allow_origin_regex=r"https://.*\.netlify\.app",  # Allow all Netlify deployments
     allow_credentials=True,
