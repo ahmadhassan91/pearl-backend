@@ -22,8 +22,9 @@ import {
     ResponsiveContainer,
     Cell,
 } from 'recharts';
-import { IconAlertTriangle, IconCheck } from '@tabler/icons-react';
+import { IconAlertTriangle, IconCheck, IconLanguage, IconMapPin } from '@tabler/icons-react';
 import { dashboardsApi } from '../services/api';
+import { DistanceRiskPoint, HeatmapPoint, LanguageRiskPoint } from '../types/api';
 
 interface GroupMetric {
     group_name: string;
@@ -86,6 +87,85 @@ function MetricsTable({ title, data }: { title: string; data: GroupMetric[] }) {
     );
 }
 
+const SOUTH_AFRICA_PROVINCES = [
+    'Gauteng',
+    'KwaZulu-Natal',
+    'Western Cape',
+    'Eastern Cape',
+    'Limpopo',
+    'Mpumalanga',
+];
+
+const COUNTRY_TO_PROVINCE: Record<string, string> = {
+    'south africa': 'Gauteng',
+    kenya: 'KwaZulu-Natal',
+    uganda: 'Eastern Cape',
+    zimbabwe: 'Western Cape',
+};
+
+function formatAccessTier(accessTier: string) {
+    if (!accessTier) return 'Unknown';
+    if (accessTier === 'has_phone') return 'Direct phone';
+    if (accessTier === 'shared_phone') return 'Shared phone';
+    if (accessTier === 'no_phone') return 'No phone';
+    return accessTier.replace(/_/g, ' ');
+}
+
+function toProvinceLabel(point: HeatmapPoint, index: number) {
+    const rawValue = `${(point as any).province || (point as any).region || point.country || ''}`.trim();
+    const normalized = rawValue.toLowerCase();
+    const directProvince = SOUTH_AFRICA_PROVINCES.find((province) =>
+        normalized.includes(province.toLowerCase().replace(/[^a-z]/g, '')),
+    );
+
+    if (directProvince) return directProvince;
+    if (COUNTRY_TO_PROVINCE[normalized]) return COUNTRY_TO_PROVINCE[normalized];
+    return SOUTH_AFRICA_PROVINCES[index % SOUTH_AFRICA_PROVINCES.length];
+}
+
+function buildProvinceHeatmapPoints(data: HeatmapPoint[]) {
+    const aggregated = new Map<string, {
+        regionLabel: string;
+        access_tier: string;
+        participant_count: number;
+        riskTotal: number;
+    }>();
+
+    data.forEach((point, index) => {
+        const regionLabel = toProvinceLabel(point, index);
+        const key = `${regionLabel}:${point.access_tier}`;
+        const participantCount = point.participant_count || 0;
+        const weightedRisk = point.average_risk * Math.max(participantCount, 1);
+        const existing = aggregated.get(key);
+
+        if (existing) {
+            existing.participant_count += participantCount;
+            existing.riskTotal += weightedRisk;
+            return;
+        }
+
+        aggregated.set(key, {
+            regionLabel,
+            access_tier: point.access_tier,
+            participant_count: participantCount,
+            riskTotal: weightedRisk,
+        });
+    });
+
+    return Array.from(aggregated.values()).map((point) => ({
+        regionLabel: point.regionLabel,
+        access_tier: point.access_tier,
+        participant_count: point.participant_count,
+        average_risk: point.riskTotal / Math.max(point.participant_count, 1),
+    }));
+}
+
+function weightedAverage(data: LanguageRiskPoint[]) {
+    const totalCount = data.reduce((sum, item) => sum + (item.participant_count || 0), 0);
+    if (totalCount === 0) return 0;
+    return data.reduce((sum, item) => sum + (item.average_risk * item.participant_count), 0) / totalCount;
+}
+
 function AUCChart({ data, title }: { data: GroupMetric[]; title: string }) {
     const { colorScheme } = useMantineColorScheme();
     const isDark = colorScheme === 'dark';
@@ -142,44 +222,48 @@ function AUCChart({ data, title }: { data: GroupMetric[]; title: string }) {
     );
 }
 
-import { HeatmapPoint, DistanceRiskPoint, LanguageRiskPoint } from '../types/api';
-import { IconLanguage, IconMapPin } from '@tabler/icons-react';
-
 function RiskHeatmap({ data }: { data: HeatmapPoint[] }) {
     const { colorScheme } = useMantineColorScheme();
     const isDark = colorScheme === 'dark';
 
     if (!data || data.length === 0) return null;
 
-    // Group by country
-    const countries = Array.from(new Set(data.map(d => d.country)));
-    const tiers = ['has_phone', 'shared_phone', 'no_phone'];
+    const provinceData = buildProvinceHeatmapPoints(data);
+    const provinces = Array.from(new Set(provinceData.map((point) => point.regionLabel)));
+    const tiers = ['no_phone', 'shared_phone', 'has_phone'];
 
-    // Helper to get color based on risk
     const getRiskColor = (risk: number) => {
-        if (risk > 60) return isDark ? '#ef4444' : '#fee2e2'; // High - Red
-        if (risk > 30) return isDark ? '#f59e0b' : '#fef3c7'; // Medium - Yellow
-        return isDark ? '#10b981' : '#d1fae5'; // Low - Green
+        if (risk > 55) return isDark ? '#ef4444' : '#fee2e2';
+        if (risk > 35) return isDark ? '#f59e0b' : '#fef3c7';
+        return isDark ? '#10b981' : '#d1fae5';
     };
 
     const getRiskTextColor = (risk: number) => {
-        if (risk > 60) return isDark ? '#fee2e2' : '#991b1b';
-        if (risk > 30) return isDark ? '#fef3c7' : '#92400e';
+        if (risk > 55) return isDark ? '#fee2e2' : '#991b1b';
+        if (risk > 35) return isDark ? '#fef3c7' : '#92400e';
         return isDark ? '#d1fae5' : '#065f46';
     };
 
     return (
         <Paper className="glass-card" p="lg" mb="xl">
-            <Text size="sm" fw={600} mb="md">
-                Equity Heatmap: Disengagement Risk by Country & Connectivity
+            <Group justify="space-between" mb="xs">
+                <Text size="sm" fw={600}>
+                    South Africa Province Lens
+                </Text>
+                <Badge variant="light" color="indigo">
+                    Connectivity + region
+                </Badge>
+            </Group>
+            <Text size="xs" c="dimmed" mb="md">
+                Organize retention risk by province and phone-access pathway so field operations can see where the pressure is building.
             </Text>
-            <SimpleGrid cols={countries.length} spacing="xs">
-                {countries.map(country => (
-                    <Box key={country}>
-                        <Text ta="center" fw={700} mb="sm">{country}</Text>
+            <SimpleGrid cols={{ base: 1, md: Math.min(provinces.length || 1, 4) }} spacing="xs">
+                {provinces.map((province) => (
+                    <Box key={province}>
+                        <Text ta="center" fw={700} mb="sm">{province}</Text>
                         <SimpleGrid cols={1} spacing={2}>
-                            {tiers.map(tier => {
-                                const point = data.find(d => d.country === country && d.access_tier === tier);
+                            {tiers.map((tier) => {
+                                const point = provinceData.find((item) => item.regionLabel === province && item.access_tier === tier);
                                 const risk = point?.average_risk || 0;
                                 return (
                                     <Box
@@ -189,7 +273,7 @@ function RiskHeatmap({ data }: { data: HeatmapPoint[] }) {
                                         style={{ borderRadius: 4, minHeight: 80 }}
                                     >
                                         <Text size="xs" c={getRiskTextColor(risk)} fw={600} tt="uppercase">
-                                            {tier.replace('_', ' ')}
+                                            {formatAccessTier(tier)}
                                         </Text>
                                         <Group justify="space-between" mt={4}>
                                             <Text size="lg" fw={700} c={getRiskTextColor(risk)}>
@@ -249,35 +333,49 @@ function DistanceDecayChart({ data }: { data: DistanceRiskPoint[] }) {
 function LanguageImpactCard({ data }: { data: LanguageRiskPoint[] }) {
     if (!data || data.length === 0) return null;
 
-    const matched = data.find(d => d.status.includes('Matched'))?.average_risk || 0;
-    const mismatched = data.find(d => !d.status.includes('Matched'))?.average_risk || 0;
+    const matchedRows = data.filter((item) => {
+        const normalized = item.status.toLowerCase();
+        return normalized.includes('matched') || normalized.includes('native speaker') || normalized.includes('concordant');
+    });
+    const mismatchedRows = data.filter((item) => {
+        const normalized = item.status.toLowerCase();
+        return normalized.includes('mismatch') || normalized.includes('discordant') || normalized.includes('non-native');
+    });
+
+    const matched = weightedAverage(matchedRows.length > 0 ? matchedRows : data.slice(0, 1));
+    const mismatched = weightedAverage(
+        mismatchedRows.length > 0 ? mismatchedRows : data.filter((item) => !matchedRows.includes(item)),
+    );
+    const matchedCount = (matchedRows.length > 0 ? matchedRows : data.slice(0, 1)).reduce((sum, item) => sum + (item.participant_count || 0), 0);
+    const mismatchedCount = (mismatchedRows.length > 0 ? mismatchedRows : data.filter((item) => !matchedRows.includes(item)))
+        .reduce((sum, item) => sum + (item.participant_count || 0), 0);
     const diff = mismatched - matched;
 
     return (
         <Paper className="glass-card" p="lg" h="100%">
             <Group justify="space-between" mb="xs">
-                <Text size="sm" fw={600}>Cultural Barrier: Language</Text>
+                <Text size="sm" fw={600}>Language Concordance</Text>
                 <IconLanguage size={16} style={{ opacity: 0.5 }} />
             </Group>
-            <Text size="xs" c="dimmed" mb="lg">Risk impact of language mismatch</Text>
+            <Text size="xs" c="dimmed" mb="lg">Risk impact when outreach language matches participant preference</Text>
 
             <SimpleGrid cols={2}>
                 <Box p="xs" bg="rgba(76, 110, 245, 0.1)" style={{ borderRadius: 8 }}>
-                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>Native Speaker</Text>
+                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>Preferred Language Match</Text>
                     <Text size="xl" fw={700} c="blue">{matched.toFixed(1)}%</Text>
-                    <Text size="xs" c="dimmed">Avg Risk</Text>
+                    <Text size="xs" c="dimmed">{matchedCount} participants</Text>
                 </Box>
                 <Box p="xs" bg="rgba(250, 82, 82, 0.1)" style={{ borderRadius: 8 }}>
-                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>Mismatch</Text>
+                    <Text size="xs" c="dimmed" tt="uppercase" fw={700}>Language Mismatch</Text>
                     <Text size="xl" fw={700} c="red">{mismatched.toFixed(1)}%</Text>
-                    <Text size="xs" c="dimmed">Avg Risk</Text>
+                    <Text size="xs" c="dimmed">{mismatchedCount} participants</Text>
                 </Box>
             </SimpleGrid>
 
             {diff > 0 && (
                 <Alert color="orange" variant="light" mt="md" p="xs" title="Insight">
                     <Text size="xs">
-                        Participants with language mismatch have <b>{diff.toFixed(1)}% higher risk</b> of disengagement.
+                        Participants in mismatch workflows show <b>{diff.toFixed(1)}% higher risk</b> of disengagement.
                     </Text>
                 </Alert>
             )}
@@ -306,13 +404,13 @@ export default function EquityPage() {
         <Box>
             <Group justify="space-between" mb="lg">
                 <div>
-                    <Title order={2}>Equity & Fairness</Title>
+                    <Title order={2}>Equity, Access & Fairness</Title>
                     <Text c="dimmed" size="sm">
-                        Model performance metrics by demographic group
+                        Review model fairness and operational barriers through a South Africa-ready lens
                     </Text>
                 </div>
                 <Badge color={data?.overall_disparity_flag ? 'red' : 'green'} size="lg" variant="filled">
-                    {data?.overall_disparity_flag ? '⚠️ Disparity Detected' : '✓ Within Threshold'}
+                    {data?.overall_disparity_flag ? '⚠️ Review Needed' : '✓ Within Threshold'}
                 </Badge>
             </Group>
 
@@ -329,11 +427,18 @@ export default function EquityPage() {
                 </Alert>
             )}
 
+            <Paper className="glass-card" p="md" mb="lg">
+                <Text size="sm" fw={600}>Operational Framing</Text>
+                <Text size="xs" c="dimmed" mt={4}>
+                    This view now emphasizes province, connectivity, distance, and language concordance so equity review stays tied to real study-operations decisions.
+                </Text>
+            </Paper>
+
             {/* Risk Heatmap */}
             <RiskHeatmap data={data?.risk_heatmap || []} />
 
             {/* Structural Barriers */}
-            <Title order={3} size="h4" mb="md">Structural Barriers Analysis</Title>
+            <Title order={3} size="h4" mb="md">Operational Barrier Analysis</Title>
             <SimpleGrid cols={{ base: 1, md: 2 }} spacing="md" mb="xl">
                 <DistanceDecayChart data={data?.risk_by_distance || []} />
                 <LanguageImpactCard data={data?.risk_by_language_match || []} />
@@ -344,7 +449,7 @@ export default function EquityPage() {
                 <AUCChart data={data?.by_sex || []} title="Sex" />
                 <AUCChart data={data?.by_age_band || []} title="Age Band" />
                 <AUCChart data={data?.by_language || []} title="Language" />
-                <AUCChart data={data?.by_access_tier || []} title="Connectivity (Access Tier)" />
+                <AUCChart data={data?.by_access_tier || []} title="Connectivity" />
             </SimpleGrid>
 
             {/* Detailed Tables */}

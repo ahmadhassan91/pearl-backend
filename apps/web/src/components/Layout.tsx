@@ -19,8 +19,11 @@ import {
     IconUsers,
     IconChartLine,
     IconScale,
+    IconSparkles,
+    IconBook2,
     IconLogout,
     IconAlertTriangle,
+    IconBellRinging,
     IconSun,
     IconMoon,
 } from '@tabler/icons-react';
@@ -33,7 +36,10 @@ interface LayoutProps {
 const navItems = [
     { path: '/risk-list', label: 'Risk List', icon: IconUsers },
     { path: '/dashboard', label: 'Site Dashboard', icon: IconChartLine },
+    { path: '/alerts', label: 'Alert Center', icon: IconBellRinging },
     { path: '/equity', label: 'Equity', icon: IconScale },
+    { path: '/reporting-assistant', label: 'Reporting Assistant', icon: IconSparkles },
+    { path: '/resources', label: 'Resources', icon: IconBook2 },
 ];
 
 export default function Layout({ children }: LayoutProps) {

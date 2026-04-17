@@ -110,6 +110,134 @@ export interface PaginatedParticipants {
     total_pages: number;
 }
 
+// Alerts / Assistant / Resources
+export type AlertSeverity = 'critical' | 'high' | 'medium' | 'low';
+export type AlertStatus = 'active' | 'acknowledged' | 'resolved';
+export type AssistantAudience = 'study_ops' | 'biostatistics' | 'executive';
+
+export interface AlertItem {
+    id: number | string;
+    alert_type?: string;
+    title: string;
+    summary: string;
+    severity: AlertSeverity;
+    status: AlertStatus;
+    created_at: string;
+    participant_id?: string;
+    site_id?: string;
+    site_name?: string;
+    province?: string;
+    signal_source?: string;
+    risk_band?: RiskBand;
+    owner?: string;
+    channel?: string;
+    recommended_action?: string;
+    recommended_owner?: string;
+    recommended_channel?: string;
+    next_step?: string;
+    metadata?: Record<string, unknown>;
+    due_at?: string;
+}
+
+export interface AlertListResponse {
+    items: AlertItem[];
+    total: number;
+}
+
+export interface AlertSummaryResponse {
+    total_active: number;
+    by_severity: Record<string, number>;
+    by_province: Record<string, number>;
+    by_channel: Record<string, number>;
+    urgent_actions: string[];
+    generated_at: string;
+}
+
+export interface AlertUpdateRequest {
+    status?: AlertStatus;
+    recommended_owner?: string;
+    recommended_channel?: string;
+    next_step?: string;
+}
+
+export interface ReportingAssistantSection {
+    heading: string;
+    body: string;
+    bullets?: string[];
+    emphasis?: 'positive' | 'neutral' | 'warning';
+}
+
+export interface ReportingAssistantEvidence {
+    label: string;
+    value: string | number | boolean | null;
+    context?: string;
+}
+
+export interface ReportingAssistantAction {
+    title: string;
+    owner: string;
+    due_window: string;
+    rationale: string;
+}
+
+export interface ReportingAssistantMessage {
+    role: 'system' | 'user' | 'assistant';
+    content: string;
+}
+
+export interface ReportingAssistantBrief {
+    title: string;
+    generated_at: string;
+    audience: AssistantAudience | string;
+    focus?: string;
+    summary: string;
+    recommended_actions: string[];
+    suggested_questions: string[];
+    sections: ReportingAssistantSection[];
+    alerts: AlertItem[];
+}
+
+export interface ReportingAssistantQueryRequest {
+    question: string;
+    participant_id?: string;
+    site_id?: string;
+    province?: string;
+    audience?: AssistantAudience | string;
+    focus?: string;
+    conversation_id?: string;
+    messages?: ReportingAssistantMessage[];
+}
+
+export interface ReportingAssistantQueryResponse {
+    question: string;
+    answer: string;
+    evidence: ReportingAssistantEvidence[];
+    suggested_actions: ReportingAssistantAction[];
+    follow_up_prompts: string[];
+    generated_at: string;
+    disclaimer: string;
+}
+
+export interface ResourceItem {
+    id: string;
+    title: string;
+    category: string;
+    description: string;
+    tags: string[];
+    audience?: string[];
+    format?: string;
+    updated_at?: string;
+    province?: string;
+    linked_alert_types?: string[];
+    href?: string;
+}
+
+export interface ResourceLibraryResponse {
+    items: ResourceItem[];
+    total: number;
+    categories: string[];
+}
+
 // Dashboards
 export interface RetentionDataPoint {
     week: number;

@@ -1,7 +1,7 @@
 """Pydantic schemas for API request/response validation."""
 
 from datetime import datetime
-from typing import List, Optional, Dict, Any
+from typing import Any, Dict, List, Literal, Optional
 from enum import Enum
 
 from pydantic import BaseModel, Field, EmailStr
@@ -34,6 +34,19 @@ class VisitType(str, Enum):
 class UserRole(str, Enum):
     ADMIN = "admin"
     COORDINATOR = "coordinator"
+
+
+class AlertSeverity(str, Enum):
+    CRITICAL = "critical"
+    HIGH = "high"
+    MEDIUM = "medium"
+    LOW = "low"
+
+
+class AlertStatus(str, Enum):
+    ACTIVE = "active"
+    ACKNOWLEDGED = "acknowledged"
+    RESOLVED = "resolved"
 
 
 # =============================================================================
@@ -169,6 +182,143 @@ class PaginatedParticipants(BaseModel):
     page: int
     page_size: int
     total_pages: int
+
+
+# =============================================================================
+# Alerts and Assistant Schemas
+# =============================================================================
+
+class AlertSchema(BaseModel):
+    """Participant or site-level alert surfaced to operations teams."""
+    id: int
+    participant_id: Optional[str] = None
+    site_id: Optional[str] = None
+    alert_type: str
+    severity: AlertSeverity
+    status: AlertStatus
+    title: str
+    summary: str
+    signal_source: Optional[str] = None
+    province: Optional[str] = None
+    recommended_owner: Optional[str] = None
+    recommended_channel: Optional[str] = None
+    next_step: Optional[str] = None
+    metadata: Dict[str, Any] = Field(default_factory=dict)
+    created_at: datetime
+    due_at: Optional[datetime] = None
+    acknowledged_at: Optional[datetime] = None
+    resolved_at: Optional[datetime] = None
+
+
+class AlertListResponse(BaseModel):
+    """Collection of alerts for alert center views."""
+    items: List[AlertSchema]
+    total: int
+
+
+class AlertSummaryResponse(BaseModel):
+    """High-level alert summary for badges and overview cards."""
+    total_active: int
+    by_severity: Dict[str, int]
+    by_province: Dict[str, int]
+    by_channel: Dict[str, int]
+    urgent_actions: List[str]
+    generated_at: datetime
+
+
+class AlertUpdateRequest(BaseModel):
+    """Update workflow state for an alert."""
+    status: Optional[AlertStatus] = None
+    recommended_owner: Optional[str] = None
+    recommended_channel: Optional[str] = None
+    next_step: Optional[str] = None
+
+
+class ReportingAssistantMessage(BaseModel):
+    """Single chat message used to carry conversation history."""
+    role: Literal["system", "user", "assistant"]
+    content: str
+
+
+class ReportingAssistantRequest(BaseModel):
+    """Request payload for the reporting assistant."""
+    question: str = Field(..., min_length=3, max_length=500)
+    participant_id: Optional[str] = None
+    site_id: Optional[str] = None
+    province: Optional[str] = None
+    audience: Optional[str] = None
+    focus: Optional[str] = None
+    conversation_id: Optional[str] = None
+    messages: List["ReportingAssistantMessage"] = Field(default_factory=list)
+
+
+class ReportingAssistantEvidence(BaseModel):
+    """Grounding point used by the mock assistant response."""
+    label: str
+    value: Any
+    context: Optional[str] = None
+
+
+class ReportingAssistantAction(BaseModel):
+    """Suggested follow-up action returned by the assistant."""
+    title: str
+    owner: str
+    due_window: str
+    rationale: str
+
+
+class ReportingAssistantResponse(BaseModel):
+    """Response from the seeded reporting assistant."""
+    question: str
+    answer: str
+    evidence: List[ReportingAssistantEvidence]
+    suggested_actions: List[ReportingAssistantAction]
+    follow_up_prompts: List[str]
+    generated_at: datetime
+    disclaimer: str
+
+
+class ReportingAssistantBriefSection(BaseModel):
+    """Section displayed in the assistant overview panel."""
+    heading: str
+    body: str
+    bullets: List[str] = Field(default_factory=list)
+    emphasis: Literal["positive", "neutral", "warning"] = "neutral"
+
+
+class ReportingAssistantBriefResponse(BaseModel):
+    """Overview payload for the assistant landing page."""
+    title: str
+    generated_at: datetime
+    audience: str
+    focus: Optional[str] = None
+    summary: str
+    recommended_actions: List[str]
+    suggested_questions: List[str]
+    sections: List[ReportingAssistantBriefSection]
+    alerts: List[AlertSchema]
+
+
+class ResourceItemSchema(BaseModel):
+    """Resource library item for study operations and biostatistics teams."""
+    id: str
+    title: str
+    category: str
+    description: str
+    tags: List[str]
+    audience: List[str] = []
+    format: Optional[str] = None
+    updated_at: Optional[datetime] = None
+    province: Optional[str] = None
+    linked_alert_types: List[str] = []
+    href: Optional[str] = None
+
+
+class ResourceLibraryResponse(BaseModel):
+    """Collection of library items and available categories."""
+    items: List[ResourceItemSchema]
+    total: int
+    categories: List[str]
 
 
 # =============================================================================

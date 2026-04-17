@@ -13,7 +13,7 @@ from fastapi.responses import JSONResponse
 
 from .core.config import settings
 from .core.database import init_db
-from .routers import auth, participants, predictions, dashboards, models
+from .routers import auth, assistant, alerts, participants, predictions, dashboards, models
 
 
 @asynccontextmanager
@@ -55,6 +55,8 @@ app.add_middleware(
 
 # Include routers
 app.include_router(auth.router, prefix="/auth", tags=["auth"])
+app.include_router(alerts.router, prefix="/alerts", tags=["alerts"])
+app.include_router(assistant.router, prefix="/assistant", tags=["assistant"])
 app.include_router(participants.router, prefix="/participants", tags=["participants"])
 app.include_router(predictions.router, prefix="/predict", tags=["predictions"])
 app.include_router(dashboards.router, prefix="/dashboards", tags=["dashboards"])

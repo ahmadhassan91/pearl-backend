@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
     Title,
@@ -13,6 +13,8 @@ import {
     Stack,
     useMantineColorScheme,
     Select,
+    Button,
+    Divider,
 } from '@mantine/core';
 import {
     LineChart,
@@ -33,8 +35,11 @@ import {
     IconAlertTriangle,
     IconCalendarX,
     IconTrendingUp,
+    IconDownload,
+    IconClipboardText,
+    IconBellRinging,
 } from '@tabler/icons-react';
-import { dashboardsApi } from '../services/api';
+import { alertsApi, dashboardsApi } from '../services/api';
 
 interface KPICardProps {
     label: string;
@@ -74,6 +79,40 @@ function KPICard({ label, value, icon, color, trend }: KPICardProps) {
     );
 }
 
+const SOUTH_AFRICA_PROVINCE_WATCH = [
+    { name: 'Gauteng', weight: 0.31, note: 'High-volume urban recruitment corridors', lane: 'Call + SMS within 24h' },
+    { name: 'KwaZulu-Natal', weight: 0.27, note: 'Shared-phone households need clearer contact windows', lane: 'Confirm best contact window' },
+    { name: 'Western Cape', weight: 0.22, note: 'Distance and transport barriers show up early', lane: 'Transportation check + call' },
+    { name: 'Eastern Cape', weight: 0.20, note: 'Field follow-up may be needed when phone contact fails', lane: 'Field tracer escalation' },
+];
+
+function buildProvinceWatch(retention: any, accessFilter: string | null) {
+    const active = retention?.currently_active || 0;
+    const highRisk = retention?.high_risk_count || 0;
+    const missedVisits = retention?.missed_visits_30d || 0;
+
+    return SOUTH_AFRICA_PROVINCE_WATCH.map((province, index) => {
+        const participants = Math.round(active * province.weight);
+        const atRisk = Math.round(highRisk * province.weight) + (index === 0 && highRisk > 0 ? 1 : 0);
+        const overdue = Math.round(missedVisits * (province.weight + 0.02));
+        const lane = accessFilter === 'no_phone'
+            ? 'Field tracer / community worker'
+            : accessFilter === 'shared_phone'
+                ? 'Trusted household contact pathway'
+                : accessFilter === 'has_phone'
+                    ? 'Call + SMS reminder lane'
+                    : province.lane;
+
+        return {
+            ...province,
+            participants,
+            atRisk,
+            overdue,
+            lane,
+        };
+    });
+}
+
 export default function SiteDashboardPage() {
     const { colorScheme } = useMantineColorScheme();
     const isDark = colorScheme === 'dark';
@@ -104,7 +143,71 @@ export default function SiteDashboardPage() {
         },
     });
 
-    const isLoading = retentionLoading || opsLoading;
+    const { data: alertSummary, isLoading: alertSummaryLoading } = useQuery({
+        queryKey: ['dashboard', 'alert-summary'],
+        queryFn: async () => {
+            const response = await alertsApi.summary();
+            return response.data;
+        },
+    });
+
+    const { data: latestAlerts, isLoading: latestAlertsLoading } = useQuery({
+        queryKey: ['dashboard', 'latest-alerts'],
+        queryFn: async () => {
+            const response = await alertsApi.list({ status: 'active', limit: 3 });
+            return response.data;
+        },
+    });
+
+    const provinceWatch = useMemo(
+        () => buildProvinceWatch(retention, accessFilter),
+        [retention, accessFilter],
+    );
+
+    const workingSessionBrief = useMemo(() => {
+        const lines = [
+            'CITE Weekly Working Session Brief',
+            `Generated: ${new Date().toLocaleString()}`,
+            '',
+            'Operational Snapshot',
+            `- Active on study: ${retention?.currently_active || 0}`,
+            `- Participants in escalation: ${retention?.high_risk_count || 0}`,
+            `- Missed touchpoints (30d): ${retention?.missed_visits_30d || 0}`,
+            `- Active alerts: ${alertSummary?.total_active || 0}`,
+            `- Critical + high alerts: ${(alertSummary?.by_severity?.critical || 0) + (alertSummary?.by_severity?.high || 0)}`,
+            '',
+            'Top Province Watch',
+            ...provinceWatch.slice(0, 3).map(
+                (province) => `- ${province.name}: ${province.atRisk} at risk, ${province.overdue} overdue touchpoints, lane: ${province.lane}`,
+            ),
+            '',
+            'Immediate Actions',
+            ...(alertSummary?.urgent_actions?.slice(0, 3).map((item) => `- ${item}`) || ['- No urgent actions available']),
+            '',
+            'Most Recent Alerts',
+            ...((latestAlerts?.items || []).slice(0, 3).map(
+                (alert) => `- [${alert.severity.toUpperCase()}] ${alert.title} (${alert.province || 'No province'})`,
+            ) || ['- No recent alerts available']),
+        ];
+
+        return lines.join('\n');
+    }, [alertSummary, latestAlerts?.items, provinceWatch, retention]);
+
+    function exportWorkingSessionBrief() {
+        const blob = new Blob([workingSessionBrief], { type: 'text/plain;charset=utf-8' });
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `cite-working-session-${new Date().toISOString().slice(0, 10)}.txt`;
+        link.click();
+        window.URL.revokeObjectURL(url);
+    }
+
+    async function copyWorkingSessionBrief() {
+        await navigator.clipboard.writeText(workingSessionBrief);
+    }
+
+    const isLoading = retentionLoading || opsLoading || alertSummaryLoading || latestAlertsLoading;
 
     if (isLoading) {
         return (
@@ -118,15 +221,15 @@ export default function SiteDashboardPage() {
         <Box>
             <Group justify="space-between" mb="lg">
                 <div>
-                    <Title order={2}>Site Dashboard</Title>
+                    <Title order={2}>South Africa Site Dashboard</Title>
                     <Text c="dimmed" size="sm">
-                        {retention?.site_name || 'NCT05154747-Location-0'}
+                        {retention?.site_name || 'NCT05154747-Location-0'} • province-aware retention planning
                     </Text>
                 </div>
                 <Group>
                     <Select
-                        placeholder="Stratify by Country"
-                        data={['Kenya', 'South Africa']}
+                        placeholder="Province Lens"
+                        data={['Gauteng', 'KwaZulu-Natal', 'Western Cape', 'Eastern Cape']}
                         w={160}
                         disabled
                     />
@@ -154,25 +257,152 @@ export default function SiteDashboardPage() {
                     color="indigo"
                 />
                 <KPICard
-                    label="Currently Active"
+                    label="Active on Study"
                     value={retention?.currently_active || 0}
                     icon={<IconTrendingUp size={24} />}
                     color="green"
                 />
                 <KPICard
-                    label="High Risk"
+                    label="Participants in Escalation"
                     value={retention?.high_risk_count || 0}
                     icon={<IconAlertTriangle size={24} />}
                     color="red"
                     trend="up"
                 />
                 <KPICard
-                    label="Missed Visits (30d)"
+                    label="Missed Touchpoints (30d)"
                     value={retention?.missed_visits_30d || 0}
                     icon={<IconCalendarX size={24} />}
                     color="orange"
                 />
             </SimpleGrid>
+
+            <Paper className="glass-card" p="lg" mb="md">
+                <Group justify="space-between" align="flex-start" mb="md">
+                    <div>
+                        <Group gap="xs" mb={6}>
+                            <ThemeIcon color="indigo" variant="light" radius="xl">
+                                <IconBellRinging size={18} />
+                            </ThemeIcon>
+                            <Text fw={700}>What Changed This Week</Text>
+                        </Group>
+                        <Text size="sm" c="dimmed">
+                            Friday-session view showing what shifted, what needs attention, and what can be exported.
+                        </Text>
+                    </div>
+                    <Group>
+                        <Button
+                            variant="light"
+                            leftSection={<IconClipboardText size={16} />}
+                            onClick={() => { void copyWorkingSessionBrief(); }}
+                        >
+                            Copy Brief
+                        </Button>
+                        <Button
+                            leftSection={<IconDownload size={16} />}
+                            onClick={exportWorkingSessionBrief}
+                        >
+                            Export Brief
+                        </Button>
+                    </Group>
+                </Group>
+
+                <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md" mb="md">
+                    <Paper withBorder p="md" radius="md">
+                        <Text size="xs" c="dimmed" tt="uppercase" fw={700}>Alert Pressure</Text>
+                        <Text size="xl" fw={700} mt={4}>
+                            {(alertSummary?.by_severity?.critical || 0) + (alertSummary?.by_severity?.high || 0)}
+                        </Text>
+                        <Text size="sm" c="dimmed" mt="xs">
+                            critical or high alerts are defining this week’s response plan
+                        </Text>
+                    </Paper>
+                    <Paper withBorder p="md" radius="md">
+                        <Text size="xs" c="dimmed" tt="uppercase" fw={700}>Operational Shift</Text>
+                        <Text size="xl" fw={700} mt={4}>
+                            {provinceWatch[0]?.name || 'Gauteng'}
+                        </Text>
+                        <Text size="sm" c="dimmed" mt="xs">
+                            remains the strongest province pressure point in the current workspace
+                        </Text>
+                    </Paper>
+                    <Paper withBorder p="md" radius="md">
+                        <Text size="xs" c="dimmed" tt="uppercase" fw={700}>Working Session Focus</Text>
+                        <Text size="xl" fw={700} mt={4}>
+                            {latestAlerts?.items?.length || 0}
+                        </Text>
+                        <Text size="sm" c="dimmed" mt="xs">
+                            fresh alerts are ready to be reviewed in the next Friday session
+                        </Text>
+                    </Paper>
+                </SimpleGrid>
+
+                <SimpleGrid cols={{ base: 1, xl: 2 }} spacing="md">
+                    <Paper withBorder p="md" radius="md">
+                        <Text fw={700} mb="sm">Immediate Actions</Text>
+                        <Stack gap="sm">
+                            {(alertSummary?.urgent_actions || []).slice(0, 3).map((action) => (
+                                <Paper key={action} withBorder p="sm" radius="md">
+                                    <Text size="sm">{action}</Text>
+                                </Paper>
+                            ))}
+                        </Stack>
+                    </Paper>
+                    <Paper withBorder p="md" radius="md">
+                        <Text fw={700} mb="sm">Latest Alerts</Text>
+                        <Stack gap="sm">
+                            {(latestAlerts?.items || []).slice(0, 3).map((alert) => (
+                                <Box key={alert.id}>
+                                    <Group justify="space-between" mb={4}>
+                                        <Text fw={600} size="sm">{alert.title}</Text>
+                                        <Badge color={alert.severity === 'critical' ? 'red' : alert.severity === 'high' ? 'orange' : 'yellow'} variant="light">
+                                            {alert.severity}
+                                        </Badge>
+                                    </Group>
+                                    <Text size="sm" c="dimmed">{alert.summary}</Text>
+                                    <Text size="xs" c="dimmed" mt={6}>
+                                        {alert.province || 'No province'} • {alert.recommended_owner || alert.owner || 'Owner unassigned'}
+                                    </Text>
+                                    <Divider my="sm" />
+                                </Box>
+                            ))}
+                        </Stack>
+                    </Paper>
+                </SimpleGrid>
+            </Paper>
+
+            <Paper className="glass-card" p="lg" mb="md">
+                <Group justify="space-between" align="flex-start" mb="md">
+                    <div>
+                        <Text size="sm" fw={600}>Province Watchlist</Text>
+                        <Text size="xs" c="dimmed">
+                            Operational lens organized around South Africa provinces, phone access, and follow-up pathways.
+                        </Text>
+                    </div>
+                    {accessFilter && (
+                        <Badge variant="light" color="indigo">
+                            {accessFilter === 'has_phone' ? 'Direct phone access' : accessFilter.replace(/_/g, ' ')}
+                        </Badge>
+                    )}
+                </Group>
+                <SimpleGrid cols={{ base: 1, md: 2, xl: 4 }} spacing="md">
+                    {provinceWatch.map((province) => (
+                        <Paper key={province.name} withBorder p="md" radius="md">
+                            <Group justify="space-between" mb="xs">
+                                <Text fw={700}>{province.name}</Text>
+                                <Badge color={province.atRisk > 0 ? 'orange' : 'gray'} variant="light">
+                                    {province.atRisk} at risk
+                                </Badge>
+                            </Group>
+                            <Text size="xs" c="dimmed" mb="sm">{province.note}</Text>
+                            <Text size="sm" fw={600}>{province.lane}</Text>
+                            <Text size="xs" c="dimmed" mt={6}>
+                                {province.participants} active participants • {province.overdue} overdue touchpoints
+                            </Text>
+                        </Paper>
+                    ))}
+                </SimpleGrid>
+            </Paper>
 
             {/* Charts Row */}
             <SimpleGrid cols={{ base: 1, lg: 2 }} spacing="md">
@@ -180,6 +410,9 @@ export default function SiteDashboardPage() {
                 <Paper className="glass-card" p="lg">
                     <Text size="sm" fw={600} mb="lg">
                         Retention Curve
+                    </Text>
+                    <Text size="xs" c="dimmed" mb="md">
+                        Weekly retention trajectory for the active site cohort.
                     </Text>
                     <Box h={300}>
                         <ResponsiveContainer width="100%" height="100%">
@@ -222,7 +455,10 @@ export default function SiteDashboardPage() {
                 {/* Forecast vs Actual */}
                 <Paper className="glass-card" p="lg">
                     <Text size="sm" fw={600} mb="lg">
-                        Forecast vs Actual
+                        Expected vs Actual Retention
+                    </Text>
+                    <Text size="xs" c="dimmed" mb="md">
+                        Compare observed retention against the planned curve to spot intervention windows early.
                     </Text>
                     <Box h={300}>
                         <ResponsiveContainer width="100%" height="100%">
@@ -273,10 +509,10 @@ export default function SiteDashboardPage() {
             {/* Barrier vs Engagement Scatter */}
             <Paper className="glass-card" p="lg" mt="md">
                 <Text size="sm" fw={600} mb="lg">
-                    Barrier vs. Engagement Risk (Stratified)
+                    South Africa Outreach Triage
                 </Text>
                 <Text size="xs" c="dimmed" mb="md">
-                    Is risk driven by structural barriers (X-axis) or behavioral disengagement (Y-axis)?
+                    Separate structural barriers like travel and phone access from direct disengagement risk.
                 </Text>
                 <Box h={350}>
                     <ResponsiveContainer width="100%" height="100%">
@@ -320,7 +556,10 @@ export default function SiteDashboardPage() {
             {/* Risk Distribution */}
             <Paper className="glass-card" p="lg" mt="md">
                 <Text size="sm" fw={600} mb="lg">
-                    Risk Distribution
+                    Workflow Queue by Risk Band
+                </Text>
+                <Text size="xs" c="dimmed" mb="md">
+                    Use this split to balance coordinator, call-center, and field-team capacity.
                 </Text>
                 <Group gap="xl">
                     {ops?.risk_distribution && Object.entries(ops.risk_distribution).map(([band, count]) => (

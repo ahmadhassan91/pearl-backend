@@ -20,6 +20,7 @@ class Site(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
     
     participants = relationship("Participant", back_populates="site")
+    alerts = relationship("Alert", back_populates="site")
 
 
 class Participant(Base):
@@ -48,6 +49,7 @@ class Participant(Base):
     visits = relationship("Visit", back_populates="participant")
     contact_events = relationship("ContactEvent", back_populates="participant")
     predictions = relationship("Prediction", back_populates="participant")
+    alerts = relationship("Alert", back_populates="participant")
 
 
 class Visit(Base):
@@ -142,3 +144,33 @@ class AuditLog(Base):
     entity_id = Column(String(100), nullable=True)
     timestamp = Column(DateTime, default=datetime.utcnow)
     meta_json = Column(JSON, nullable=True)
+
+
+class Alert(Base):
+    __tablename__ = "alerts"
+    __table_args__ = (
+        Index("ix_alerts_status_severity", "status", "severity"),
+        Index("ix_alerts_participant_status", "participant_id", "status"),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    participant_id = Column(String(50), ForeignKey("participants.id"), nullable=True)
+    site_id = Column(String(50), ForeignKey("sites.id"), nullable=True)
+    alert_type = Column(String(50), nullable=False)
+    severity = Column(String(20), nullable=False, default="medium")
+    status = Column(String(20), nullable=False, default="active")
+    title = Column(String(255), nullable=False)
+    summary = Column(Text, nullable=False)
+    signal_source = Column(String(100), nullable=True)
+    province = Column(String(100), nullable=True)
+    recommended_owner = Column(String(100), nullable=True)
+    recommended_channel = Column(String(100), nullable=True)
+    next_step = Column(Text, nullable=True)
+    metadata_json = Column(JSON, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    due_at = Column(DateTime, nullable=True)
+    acknowledged_at = Column(DateTime, nullable=True)
+    resolved_at = Column(DateTime, nullable=True)
+
+    participant = relationship("Participant", back_populates="alerts")
+    site = relationship("Site", back_populates="alerts")
